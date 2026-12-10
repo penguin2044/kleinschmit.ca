@@ -1,0 +1,12 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 28px;
+  padding: 4px 10px;
+  background: var(--surface-55);
+  border: 1px solid var(--accent-30);
+  color: #172129;
+  font: 600 12px 'Manrope', sans-serif;
+  white-space: nowrap;
+}

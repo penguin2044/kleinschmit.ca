@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import './PixelButton.css';
 function PixelButton({ onClick, label, full, to }) {
-    const className = `pixel-button ${full ? 'full' : ''}`;
+    const className = `pixel-button pixel-brackets ${full ? 'full' : ''}`;
 
     if (to) {
         return (

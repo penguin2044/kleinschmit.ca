@@ -1,0 +1,47 @@
+:root{
+
+  /* brand */
+  --accent: #236f8f;
+  --accent-12: #236f8f1f;
+  --accent-16: #236f8f29;
+  --accent-20: #236f8f33;
+  --accent-30: #236f8f4d;
+
+  /* ui surfaces */
+  --surface: #eef4fa;
+  --surface-12: #eef4fa1f;
+  --surface-45: #eef4fa73;
+  --surface-50: #eef4fa80;
+  --surface-55: #eef4fa8c;
+  --surface-60: #eef4fa99;
+  --surface-70: #eef4fab2;
+  --surface-82: #eef4fad1;
+  --surface-85: #eef4fad9;
+
+  /* fog */
+  --fog-haze: #cce3fa4d;
+  --fog-tint: #cce3fa47;
+
+  /* map */
+  --map-bg: #eef3f8;
+  --map-green: #e9eef2;
+  --map-grass: #e9eef2;
+  --map-park-accent: #dde6ec;
+  --map-water: #d5e3ec;
+  --map-building: #dce5ef;
+  --map-building-alt: #d3deea;
+  --map-building-dark: #b9c8d8;
+  --map-building-outline: #c3d1e0;
+  --map-plaza: #e3eaf2;
+  --map-road-casing: #cfdae6;
+  --map-road-casing-alt: #cad6e3;
+  --map-rail: #c9d5e2;
+}
+
+
+body{
+    font-family: 'Manrope', sans-serif;
+}
+.pixel-font{
+    font-family: 'Silkscreen', cursive;
+}

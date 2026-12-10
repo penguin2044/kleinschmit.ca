@@ -9,4 +9,4 @@ function Layout( ) {
         </main>
         <Footer />
     </>)}
-    export default Layout
+    export default Layout;

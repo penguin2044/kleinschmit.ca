@@ -3,4 +3,4 @@ function Footer() {
         <p>&copy; {new Date().getFullYear()} Kleinschmit.ca</p>
     </footer>)
 }
-export default Footer
+export default Footer;

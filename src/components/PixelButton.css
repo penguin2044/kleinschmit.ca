@@ -1,0 +1,50 @@
+.pixel-button {
+  --arm: 9px;      /* bracket arm length */
+  --t: 1.5px;      /* bracket thickness */
+  --c: var(--accent);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 44px;
+  padding: 12px 20px;
+  border: none;
+  background-color: transparent;
+  color: var(--c);
+  font: 800 15px 'Manrope', sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+
+  /* 8 bracket arms: one horizontal + one vertical per corner */
+  background-image:
+    linear-gradient(var(--c), var(--c)), linear-gradient(var(--c), var(--c)),
+    linear-gradient(var(--c), var(--c)), linear-gradient(var(--c), var(--c)),
+    linear-gradient(var(--c), var(--c)), linear-gradient(var(--c), var(--c)),
+    linear-gradient(var(--c), var(--c)), linear-gradient(var(--c), var(--c));
+  background-repeat: no-repeat;
+  background-position:
+    top left, top left,
+    top right, top right,
+    bottom left, bottom left,
+    bottom right, bottom right;
+  background-size:
+    var(--arm) var(--t), var(--t) var(--arm),
+    var(--arm) var(--t), var(--t) var(--arm),
+    var(--arm) var(--t), var(--t) var(--arm),
+    var(--arm) var(--t), var(--t) var(--arm);
+  transition: background-size 0.2s ease;
+}
+
+/* hover: arms grow to meet = full border */
+.pixel-button:hover,
+.pixel-button:focus-visible {
+  --arm: 50%;
+  outline: none;
+}
+
+.pixel-button.full {
+  display: flex;
+  width: 100%;
+}

@@ -1,14 +1,35 @@
-@import '/src/styles/brackets.css';.close-button {
+@import '/src/styles/brackets.css';
+
+.close-button {
+  position: relative;
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
   box-sizing: border-box;
   width: 44px;
   height: 44px;
   padding: 0;
   border: none;
   color: var(--accent);
-  font: 400 16px 'Silkscreen', sans-serif;
-  line-height: 1;
   cursor: pointer;
+}
+
+/* pixel X: one 2px square + copies along both diagonals (9×9 grid = 18px) */
+.close-button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2px;
+  height: 2px;
+  margin: -9px 0 0 -9px;
+  background: currentColor;
+  box-shadow:
+    16px 0,
+    2px 2px,   14px 2px,
+    4px 4px,   12px 4px,
+    6px 6px,   10px 6px,
+    8px 8px,
+    10px 10px, 6px 10px,
+    12px 12px, 4px 12px,
+    14px 14px, 2px 14px,
+    16px 16px, 0 16px;
 }

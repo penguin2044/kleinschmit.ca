@@ -8,6 +8,8 @@ import Skills from './pages/Skills.jsx'
 import StartProject from './pages/StartProject.jsx'
 import Services from './pages/Services.jsx'
 import Contact from './pages/Contact.jsx'
+import Projects from './pages/Projects.jsx'
+import PlainView from './pages/PlainView.jsx'
 import ProjectDetail from './pages/ProjectDetail.jsx'
 
 
@@ -22,6 +24,9 @@ function App() {
           <Route path="/start-project" element={<StartProject />} />
           <Route path="/services" element={<Services />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/plainView" element={<PlainView />} />
+
           <Route path="/project/:slug" element={<ProjectDetail />} />
           <Route path="*" element={<NotFound />} />
         </Route>

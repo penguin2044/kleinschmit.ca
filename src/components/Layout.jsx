@@ -1,13 +1,16 @@
 import Footer from './Footer.jsx'
 import NavBar from './NavBar.jsx'
+import { Outlet, useLocation } from 'react-router-dom'
+function Layout() {
+  const { pathname } = useLocation();
+  const variant = pathname === '/plainView' ? 'plain' : 'map';
 
-import { Outlet } from 'react-router-dom'
-function Layout( ) {
-    return ( <>
-        <NavBar />
-        <main>
-            <Outlet />
-        </main>
-        <Footer variant="map" />
-    </>)}
+  return (
+    <>
+      <NavBar variant={variant} />
+      <main><Outlet /></main>
+      <Footer variant={variant} />
+    </>
+  );
+}
     export default Layout;

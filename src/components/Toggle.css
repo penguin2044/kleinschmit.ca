@@ -1,0 +1,35 @@
+.toggle {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.toggle label {
+  font: 400 10px 'Silkscreen', sans-serif;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.toggle-track {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 1px;
+  border: 1px solid var(--accent-30);
+}
+
+.toggle-track button {
+  padding: 7px 14px;
+  border: none;
+  background: none;
+  font: 400 13px 'Manrope', sans-serif;
+  color: #172129;
+  cursor: pointer;
+}
+
+.toggle-track button[aria-pressed="true"] {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 800;
+}
+.toggle-track button[aria-pressed="true"]::before { content: '■ '; }

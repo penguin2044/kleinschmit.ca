@@ -1,7 +1,7 @@
 import './Pill.css';
-function Pill({ label }) {
+function Pill({ label, status }) {
     return (
-        <span className="pill">
+        <span className={`pill ${status}`}>
             {label}
         </span>
     );

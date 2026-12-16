@@ -10,3 +10,25 @@
   font: 600 12px 'Manrope', sans-serif;
   white-space: nowrap;
 }
+/* status chips: Silkscreen 10px */
+.pill.error,
+.pill.sending,
+.pill.sent {
+  font: 400 10px 'Silkscreen', sans-serif;
+}
+
+.pill.error {
+  background: #b4463c0f;
+  border-color: #b4463c99;
+  color: #b4463c;
+}
+
+.pill.sending {
+  color: var(--accent);
+  border:dashed 2px;
+}
+
+.pill.sent {
+  background: var(--accent);
+  color: #fff;
+}

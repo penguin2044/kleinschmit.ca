@@ -1,0 +1,48 @@
+.select {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.select label {
+  font: 400 10px 'Silkscreen', sans-serif;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #5c6b75;
+}
+
+.select select {
+  appearance: none;          /* hide the browser's arrow */
+  box-sizing: border-box;
+  height: 44px;
+  padding: 0 36px 0 14px;
+  background: var(--surface-70);
+  border: 1px solid var(--accent-30);
+  font: 400 14px 'Manrope', sans-serif;
+  color: #172129;
+  outline: none;
+  cursor: pointer;
+}
+.select select:invalid,
+.select select:has(option[value=""]:checked) { color: #5c6b75; }
+
+/* the "v" chevron */
+.select { position: relative; }
+.select::after {
+  content: 'v';
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  font: 400 10px 'Silkscreen', sans-serif;
+  color: #5c6b75;
+  pointer-events: none;
+}
+
+.select:focus-within label { color: var(--accent); }
+.select select:focus { border-width: 2px; padding: 0 35px 0 13px; }
+
+.select.error select { border-color: #b4463c; }
+.select .message {
+  font: 400 13px 'Manrope', sans-serif;
+  color: #b4463c;
+}

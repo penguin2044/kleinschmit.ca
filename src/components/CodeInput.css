@@ -1,0 +1,33 @@
+.code-input { display: flex; flex-direction: column; gap: 6px; }
+
+.code-input label {
+  font: 400 10px 'Silkscreen', sans-serif;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #5c6b75;
+}
+
+.code-boxes { position: relative; display: flex; gap: 8px; }
+
+.code-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 52px;
+  box-sizing: border-box;
+  background: var(--surface-70);
+  border: 1px solid var(--accent-30);
+  font: 400 14px 'Manrope', sans-serif;
+  color: #172129;
+}
+
+/* invisible input on top that catches typing */
+.code-boxes input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: text;
+}
+
+.code-boxes:focus-within .code-box { border-color: var(--accent); }

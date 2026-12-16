@@ -1,0 +1,30 @@
+.breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 44px;
+  padding: 0 16px;
+  background:
+    linear-gradient(var(--fog-haze), var(--fog-haze)),
+    var(--surface-70);
+  border: 1px solid var(--accent-30);
+  backdrop-filter: blur(8px);
+  font: 400 10px 'Silkscreen', sans-serif;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.breadcrumb > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.breadcrumb a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.breadcrumb a:hover { text-decoration: underline; }
+
+.breadcrumb [aria-current="page"] { color: #172129; }

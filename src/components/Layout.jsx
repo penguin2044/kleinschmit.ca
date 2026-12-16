@@ -1,5 +1,6 @@
 import Footer from './Footer.jsx'
 import NavBar from './NavBar.jsx'
+
 import { Outlet } from 'react-router-dom'
 function Layout( ) {
     return ( <>
@@ -7,6 +8,6 @@ function Layout( ) {
         <main>
             <Outlet />
         </main>
-        <Footer />
+        <Footer variant="map" />
     </>)}
     export default Layout;

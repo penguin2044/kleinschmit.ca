@@ -4,6 +4,7 @@ import TextArea from "../components/TextArea";
 import Select from "../components/Select";
 import ChoiceTiles from "../components/ChoiceTiles";
 import Toggle from "../components/Toggle";
+
 import { useState } from 'react';
 function Contact(){const [method, setMethod] = useState([]);
 const [status, setStatus] = useState('Open');

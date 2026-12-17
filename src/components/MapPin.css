@@ -1,0 +1,52 @@
+/* pin: x/y is the centre of the dot */
+.map-pin {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  transform: translate(-50%, -50%);
+}
+.map-pin .halo,
+.map-pin .core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.map-pin .halo { width: 64px; height: 64px; background: var(--accent-20); }
+.map-pin .core { width: 16px; height: 16px; background: var(--accent); }
+
+/* edge hint — from your Figma */
+.edge-hint {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: var(--surface-82);
+  border: 1px solid var(--accent-30);
+  font: 400 10px 'Silkscreen', sans-serif;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.edge-hint.beside { transform: translate(0, -50%); }     /* left edge of hint next to pin */
+.edge-hint.edge   { transform: translate(-50%, -50%); }  /* centred on the clamped spot */
+
+/* pixel ">" arrow: 5 squares of 2px, points right before rotating */
+.edge-hint .arrow {
+  position: relative;
+  width: 6px;
+  height: 10px;
+}
+.edge-hint .arrow::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 2px;
+  background: currentColor;
+  box-shadow: 2px 2px, 4px 4px, 2px 6px, 0 8px;
+}

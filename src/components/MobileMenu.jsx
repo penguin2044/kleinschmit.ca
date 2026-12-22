@@ -14,7 +14,7 @@ function MobileMenu({ open, onClose, isPlain }) {
 
     // drawn straight into <body> so the nav's blur can't trap it inside the 56px bar
     return createPortal(
-        <div className="mobile-menu" id="mobile-menu">
+        <div className="mobile-menu theme-glass" id="mobile-menu">
             <span className="mobile-menu-label">Menu</span>
             <ul className="mobile-menu-pages">
                 {pages.map(([text, href]) => (

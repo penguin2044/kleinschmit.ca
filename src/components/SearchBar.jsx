@@ -10,8 +10,8 @@ function SearchBar({ value, onChange, results = [], placeholder = 'Search projec
 
     return (
         <div className="search">
+            <div className="search-bar theme-glass">
             <input
-                className="search-bar"
                 type="search"
                 value={value}
                 onChange={(e) => { onChange(e); setOpen(true); }}
@@ -19,8 +19,9 @@ function SearchBar({ value, onChange, results = [], placeholder = 'Search projec
                 placeholder={placeholder}
                 aria-label="Search"
             />
+            </div>
             {showResults && (
-                <div className="search-results">
+                <div className="search-results theme-glass">
                     {results.map((group, i) => (
                         <div key={group.label} className="search-group">
                             {i > 0 && <hr />}

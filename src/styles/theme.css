@@ -1,0 +1,25 @@
+/* Season theme on glass panels.
+   The frost art is an image from Figma (public/theme/winter/panel.png).
+   border-image "9-slices" it: the frosty edges and corners keep their size
+   and the middle fills in, so it never looks stretched at any panel size.
+   Swap --theme-panel for other seasons later (useSeason). */
+:root {
+  --theme-panel: url('/theme/winter/panel.png');
+}
+
+.theme-glass {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--accent-30);
+  backdrop-filter: blur(6px);
+}
+.theme-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-style: solid;
+  border-width: 24px;
+  border-image: var(--theme-panel) 24 fill / 24px round;
+}

@@ -1,0 +1,21 @@
+.repeatable-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 4px 14px 12px;
+  background: var(--accent-12);
+  border: 1px solid var(--accent-30);
+}
+.repeatable-drag { padding-top: 22px; font: 400 14px 'Manrope', sans-serif; color: #5c6b75; cursor: grab; }
+.repeatable-fields { flex: 1; display: flex; gap: 14px; }
+.repeatable-fields > * { flex: 1; }
+.repeatable-remove {
+  margin-top: 22px;
+  padding: 0;
+  border: none;
+  background: none;
+  font: 400 14px 'Manrope', sans-serif;
+  color: #5c6b75;
+  cursor: pointer;
+}
+.repeatable-remove:hover { color: #b4463c; }

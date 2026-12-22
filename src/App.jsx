@@ -11,6 +11,7 @@ import Contact from './pages/Contact.jsx'
 import Projects from './pages/Projects.jsx'
 import PlainView from './pages/PlainView.jsx'
 import ProjectDetail from './pages/ProjectDetail.jsx'
+import ComponentsTest from './pages/ComponentsTest.jsx'
 
 
 function App() {
@@ -28,6 +29,7 @@ function App() {
           <Route path="/plainView" element={<PlainView />} />
 
           <Route path="/project/:slug" element={<ProjectDetail />} />
+          <Route path="/components-test" element={<ComponentsTest />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

@@ -1,0 +1,74 @@
+/* full-screen glass menu under the 56px phone nav */
+.mobile-menu {
+  position: fixed;
+  top: 56px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-sizing: border-box;
+  padding: 32px 24px;
+  background:
+    linear-gradient(var(--fog-tint), var(--fog-tint)),
+    linear-gradient(var(--fog-haze), var(--fog-haze)),
+    var(--surface-12);
+  border-top: 1px solid var(--accent-30);
+  backdrop-filter: blur(6px);
+  overflow-y: auto;
+}
+
+.mobile-menu-label {
+  font: 400 10px 'Silkscreen', sans-serif;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.mobile-menu-pages {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: -8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.mobile-menu-pages a {
+  font: 800 28px 'Manrope', sans-serif;
+  color: #172129;
+  text-decoration: none;
+}
+
+.mobile-menu-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.mobile-menu-buttons .pixel-button { background-color: var(--surface-60); }
+
+.mobile-menu-switch {
+  margin-top: -8px;
+  font: 700 13px 'Manrope', sans-serif;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* contact line sits at the bottom */
+.mobile-menu-contact {
+  margin: auto 0 0;
+  font: 400 14px 'Manrope', sans-serif;
+  color: #5c6b75;
+}
+.mobile-menu-contact a { color: inherit; text-decoration: none; }
+
+/* keep button labels on one line, even on small phones */
+.mobile-menu-buttons .pixel-button {
+  white-space: nowrap;
+  padding: 12px 10px;
+}
+
+/* hover */
+.mobile-menu-pages a:hover,
+.mobile-menu-contact a:hover { color: var(--accent); }
+.mobile-menu-switch:hover { color: #172129; }

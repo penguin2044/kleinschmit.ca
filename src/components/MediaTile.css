@@ -1,0 +1,28 @@
+.media-tile {
+  width: 208px;
+  margin: 0;
+  background: var(--surface-70);
+  border: 1px solid var(--accent-30);
+}
+.media-tile img,
+.media-placeholder {
+  display: block;
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+}
+.media-placeholder {
+  display: grid;
+  place-items: center;
+  background: var(--accent-16);
+  font: 400 9px 'Silkscreen', sans-serif;
+  color: var(--accent);
+}
+.media-tile figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px 10px;
+}
+.media-tile strong { font: 800 12px 'Manrope', sans-serif; color: #172129; }
+.media-tile span { font: 400 11px 'Manrope', sans-serif; color: #5c6b75; }

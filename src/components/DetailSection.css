@@ -1,0 +1,14 @@
+.detail-section { display: flex; flex-direction: column; gap: 6px; }
+.detail-number {
+  font: 400 10px 'Silkscreen', sans-serif;
+  color: var(--accent);
+}
+.detail-section h2 {
+  margin: 0;
+  font: 800 22px 'Manrope', sans-serif;
+  color: #172129;
+}
+.detail-body {
+  font: 400 15px/1.6 'Manrope', sans-serif;
+  color: #33424c;
+}

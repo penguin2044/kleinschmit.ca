@@ -1,0 +1,11 @@
+.show-more {
+  display: block;
+  margin: 0 auto;
+  padding: 8px;
+  border: none;
+  background: none;
+  font: 700 15px 'Manrope', sans-serif;
+  color: var(--accent);
+  cursor: pointer;
+}
+.show-more:hover { color: #172129; }

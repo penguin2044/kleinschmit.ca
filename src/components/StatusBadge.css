@@ -1,0 +1,6 @@
+.status-badge {
+  font: 400 13px 'Manrope', sans-serif;
+  color: #5c6b75;
+}
+.status-badge.open .status-dot { color: #4da666; }
+.status-badge.closed .status-dot { color: #5c6b75; }

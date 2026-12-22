@@ -1,0 +1,28 @@
+.testimonial-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 22px;
+  background: var(--surface-70);
+  border: 1px solid var(--accent-30);
+}
+.testimonial-card blockquote {
+  margin: 0;
+  font: 400 14px/1.4 'Manrope', sans-serif;
+  color: #172129;
+}
+.testimonial-card figcaption { display: flex; align-items: center; gap: 10px; }
+.testimonial-photo {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  object-fit: cover;
+  background: var(--accent-12);
+}
+.testimonial-who { display: flex; flex-direction: column; gap: 2px; }
+.testimonial-who strong { font: 600 13px 'Manrope', sans-serif; color: #172129; }
+.testimonial-who span { font: 400 12px 'Manrope', sans-serif; color: #5c6b75; }
+.testimonial-who a { color: inherit; text-decoration: none; }
+.testimonial-who a:hover { color: var(--accent); }

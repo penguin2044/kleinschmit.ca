@@ -1,0 +1,9 @@
+.panel {
+  box-sizing: border-box;
+  background:
+    linear-gradient(var(--fog-tint), var(--fog-tint)),
+    linear-gradient(var(--fog-haze), var(--fog-haze)),
+    var(--surface-12);
+  border: 1px solid var(--accent-30);
+  backdrop-filter: blur(6px);
+}

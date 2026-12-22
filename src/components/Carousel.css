@@ -1,0 +1,25 @@
+.carousel { display: flex; flex-direction: column; gap: 14px; }
+.carousel-header { display: flex; align-items: center; justify-content: space-between; }
+.carousel-header h2 {
+  margin: 0;
+  font: 800 24px 'Manrope', sans-serif;
+  color: #172129;
+}
+.carousel-nav { display: flex; align-items: center; gap: 10px; }
+.carousel-nav span {
+  font: 400 11px 'Silkscreen', sans-serif;
+  color: var(--accent);
+}
+.carousel-nav button {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: var(--surface-70);
+  border: 1px solid var(--accent-30);
+  font: 400 14px 'Silkscreen', sans-serif;
+  color: var(--accent);
+  cursor: pointer;
+}
+.carousel-nav button:hover { border-color: var(--accent); }
+.carousel-track { display: grid; gap: 10px; }
+.carousel-track > div > * { height: 100%; }

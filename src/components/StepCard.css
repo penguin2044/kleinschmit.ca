@@ -1,0 +1,18 @@
+.step-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-sizing: border-box;
+  padding: 14px;
+  background: var(--surface-70);
+  border: 1px solid var(--accent-30);
+}
+.step-number {
+  font: 800 20px 'Manrope', sans-serif;
+  color: #5c6b75;
+}
+.step-card h3 {
+  margin: 0;
+  font: 600 13px 'Manrope', sans-serif;
+  color: #172129;
+}

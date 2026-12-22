@@ -1,8 +1,11 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import './NavBar.css'
 import PixelButton from './PixelButton.jsx'
+import MobileMenu from './MobileMenu.jsx'
 
 function NavBar({ variant }) {
+    const [open, setOpen] = useState(false);
     const isPlain = variant === 'plain';
     const links = isPlain
         ? [['Projects', '#projects'], ['About', '#about'], ['Skills', '#skills'], ['Contact', '#contact']]
@@ -35,6 +38,19 @@ function NavBar({ variant }) {
                 </ul>
             </li>
         </ul>
+
+        {/* phone only: menu button + full-screen menu */}
+        <button
+            type="button"
+            className="menu-button pixel-brackets"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen(!open)}
+        >
+            <span /><span /><span />
+        </button>
+        <MobileMenu open={open} onClose={() => setOpen(false)} isPlain={isPlain} />
     </nav>)
 }
 export default NavBar;

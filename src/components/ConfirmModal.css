@@ -1,0 +1,25 @@
+.confirm-message { margin: 0; font: 800 13px 'Manrope', sans-serif; color: #5c6b75; }
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--accent-30);
+}
+.confirm-cancel {
+  padding: 0;
+  border: none;
+  background: none;
+  font: 400 14px 'Manrope', sans-serif;
+  color: #5c6b75;
+  cursor: pointer;
+}
+.confirm-danger {
+  padding: 10px 22px;
+  border: none;
+  background: #a33333;
+  font: 800 14px 'Manrope', sans-serif;
+  color: #fff;
+  cursor: pointer;
+}

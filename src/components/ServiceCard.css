@@ -1,0 +1,25 @@
+.service-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-sizing: border-box;
+  padding: 12px;
+  background: var(--surface-45);
+  border: 1px solid var(--accent-30);
+}
+.service-card h3 {
+  margin: 0;
+  font: 600 14px 'Manrope', sans-serif;
+  color: #172129;
+}
+.service-card p {
+  margin: 0;
+  font: 400 12px/1.4 'Manrope', sans-serif;
+  color: #5c6b75;
+}
+.service-card a {
+  font: 700 12px 'Manrope', sans-serif;
+  color: var(--accent);
+  text-decoration: none;
+}
+.service-card a:hover { color: #172129; }

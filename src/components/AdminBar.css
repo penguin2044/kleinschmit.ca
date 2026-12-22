@@ -1,0 +1,26 @@
+.admin-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px;
+  background: var(--accent);
+  font: 400 13px 'Manrope', sans-serif;
+  color: #fff;
+}
+.admin-bar-tag {
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  font-size: 12px;
+}
+.admin-bar .pixel-button { --c: #fff; color: #fff; padding: 8px 14px; }
+.admin-bar-link {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer;
+}
+.admin-bar-link.strong { font-weight: 600; }
+.admin-bar-link:hover { text-decoration: underline; }

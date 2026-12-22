@@ -1,0 +1,35 @@
+.intro-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 353px;
+  padding: 32px;
+}
+.intro-card h1 {
+  margin: 0;
+  font: 800 32px 'Manrope', sans-serif;
+  color: #172129;
+}
+.intro-tagline {
+  margin: 0;
+  font: 400 11px 'Silkscreen', sans-serif;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.intro-hint {
+  margin: 0;
+  font: 400 14px 'Manrope', sans-serif;
+  color: #5c6b75;
+}
+.intro-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.intro-links { display: flex; gap: 16px; }
+.intro-links a {
+  font: 700 13px 'Manrope', sans-serif;
+  color: var(--accent);
+  text-decoration: none;
+}
+.intro-links a:hover { color: #172129; }

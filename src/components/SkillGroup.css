@@ -1,0 +1,21 @@
+.skill-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-sizing: border-box;
+  padding: 16px;
+  background: var(--surface-70);
+  border: 1px solid var(--accent-30);
+}
+.skill-group h3 {
+  margin: 0;
+  font: 800 14px 'Manrope', sans-serif;
+  color: #172129;
+}
+.skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.skill-tag {
+  padding: 4px 10px;
+  background: var(--accent-12);
+  font: 400 12px 'Manrope', sans-serif;
+  color: #172129;
+}

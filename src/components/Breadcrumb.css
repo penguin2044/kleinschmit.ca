@@ -28,3 +28,5 @@
 .breadcrumb a:hover { text-decoration: underline; }
 
 .breadcrumb [aria-current="page"] { color: #172129; }
+/* hover: accent crumbs go dark */
+.breadcrumb a:hover { color: #172129; }

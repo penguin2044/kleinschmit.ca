@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 
-// Cards in a row you can swipe/scroll sideways, with "01 // 06", dots and SWIPE > (Figma 14).
-export default function SwipeRow({ items, renderItem, hint = 'Swipe >' }) {
+// Cards in a row you can swipe/scroll sideways, with "01 // 06", dots and < > arrows (Figma 14).
+export default function SwipeRow({ items, renderItem }) {
     const track = useRef(null);
     const [index, setIndex] = useState(0);
     const pad = (n) => String(n).padStart(2, '0');
@@ -32,7 +32,8 @@ export default function SwipeRow({ items, renderItem, hint = 'Swipe >' }) {
                             <button key={i} type="button" aria-label={`Card ${i + 1}`} className={i === index ? 'on' : ''} onClick={() => go(i)} />
                         ))}
                     </span>
-                    <button type="button" className="swipe-hint" onClick={() => go(Math.min(index + 1, items.length - 1))}>{hint}</button>
+                    <button type="button" className="swipe-arrow" aria-label="Previous" onClick={() => go((index - 1 + items.length) % items.length)}>&lt;</button>
+                    <button type="button" className="swipe-arrow" aria-label="Next" onClick={() => go((index + 1) % items.length)}>&gt;</button>
                 </div>
             )}
         </div>

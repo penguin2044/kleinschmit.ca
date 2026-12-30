@@ -99,7 +99,7 @@
 .swipe-dots { display: flex; gap: 6px; margin-left: auto; }
 .swipe-dots button { width: 6px; height: 6px; padding: 0; border: 0; background: var(--accent-30); cursor: pointer; }
 .swipe-dots button.on { width: 16px; background: var(--accent); }
-.swipe-hint { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-transform: uppercase; cursor: pointer; }
+.swipe-arrow { padding: 2px 6px; border: 0; background: none; font: 400 14px 'Silkscreen', sans-serif; color: inherit; cursor: pointer; }
 .place-steps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font: 400 13px 'Manrope', sans-serif; color: #172129; }
 .place-steps li { display: flex; align-items: center; gap: 12px; }
 .place-step-n {

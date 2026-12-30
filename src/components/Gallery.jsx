@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import './Gallery.css';
+import useSwipe from '../hooks/useSwipe.js';
 
 // Project screenshots: big main image + thumbnail strip (Figma: 16b / 05b).
 //   images  = [{ file_path, alt_text }]
@@ -11,6 +12,7 @@ function Gallery({ images, index, onChange, onOpen, card = false }) {
     const count = images.length;
     const pad = (n) => String(n).padStart(2, '0');
     const go = (step) => onChange((index + step + count) % count);
+    const swipe = useSwipe(() => go(1), () => go(-1)); // swipe the big screenshot
 
     // keep the active thumbnail in view when there are more than fit
     useEffect(() => {
@@ -33,7 +35,7 @@ function Gallery({ images, index, onChange, onOpen, card = false }) {
 
     if (card) return (
         <div className="gallery card">
-            <button type="button" className="gallery-main" onClick={() => onOpen(index)} aria-label="Open full size">
+            <button type="button" className="gallery-main" onClick={() => onOpen(index)} aria-label="Open full size" {...(count > 1 ? swipe : {})}>
                 <img src={main.file_path} alt={main.alt_text || ''} />
             </button>
             {count > 1 && (
@@ -54,7 +56,7 @@ function Gallery({ images, index, onChange, onOpen, card = false }) {
 
     return (
         <div className="gallery">
-            <button type="button" className="gallery-main" onClick={() => onOpen(index)} aria-label="Open full size">
+            <button type="button" className="gallery-main" onClick={() => onOpen(index)} aria-label="Open full size" {...(count > 1 ? swipe : {})}>
                 <img src={main.file_path} alt={main.alt_text || ''} />
             </button>
             {count > 1 && (

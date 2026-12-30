@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import './PixelButton.css';
 
-function PixelButton({ onClick, label, full, to, icon, href }) {
+// newTab = open href in a new tab even when it's on this site (e.g. the resume PDF)
+function PixelButton({ onClick, label, full, to, icon, href, newTab }) {
     const className = `pixel-button pixel-brackets ${full ? 'full' : ''} ${icon ? 'has-icon' : ''}`;
 
     if (to) {
@@ -11,7 +12,7 @@ function PixelButton({ onClick, label, full, to, icon, href }) {
             </Link>
         );
     } else if (href) {
-        const external = href.startsWith('http');
+        const external = href.startsWith('http') || newTab;
         return (
             <a
                 href={href}

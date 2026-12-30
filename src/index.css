@@ -44,6 +44,8 @@
 body{
     font-family: 'Manrope', sans-serif;
     margin: 0;
+    background: var(--map-bg); /* season background under the map image (not white) */
+    min-height: 100vh;
 }
 .pixel-font{
     font-family: 'Silkscreen', cursive;

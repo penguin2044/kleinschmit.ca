@@ -28,7 +28,6 @@ function PlainView() {
     const projects = useApi('/api/projects');
     const skills = useApi('/api/tags');
     const [allProjects, setAllProjects] = useState(false);
-    const [allReviews, setAllReviews] = useState(false);
     const { hash, key } = useLocation();
     useEffect(() => { setView('plain'); }, []); // project pages will open in the plain look
 
@@ -129,18 +128,11 @@ function PlainView() {
                     renderItem={(s) => <StepCard number={steps.indexOf(s) + 1} title={s.title} />} />
             </section>
 
-            {/* Testimonials */}
+            {/* Testimonials: carousel like Services (arrows + swipe) */}
             {reviews.length > 0 && (
                 <section id="testimonials" className="plain-section">
-                    <h2>What clients say</h2>
-                    <div className="plain-grid two">
-                        {(allReviews ? reviews : reviews.slice(0, REVIEWS_SHOWN)).map((r, i) => (
-                            <TestimonialCard key={i} review={r} />
-                        ))}
-                    </div>
-                    {!allReviews && reviews.length > REVIEWS_SHOWN && (
-                        <ShowMore label="Show more reviews" onClick={() => setAllReviews(true)} />
-                    )}
+                    <Carousel title="What clients say" items={reviews} perView={REVIEWS_SHOWN}
+                        renderItem={(r) => <TestimonialCard review={r} />} />
                 </section>
             )}
 

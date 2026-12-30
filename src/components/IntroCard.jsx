@@ -2,8 +2,10 @@ import './IntroCard.css';
 import Panel from './Panel.jsx';
 import PixelButton from './PixelButton.jsx';
 import StatusBadge from './StatusBadge.jsx';
+import { useContent } from '../context/ContentContext.jsx';
 
 function IntroCard({ name, tagline, open, statusText, hint, links = [] }) {
+    const resume = useContent().content['contact.resume']; // uploaded PDF
     return (
         <Panel className="intro-card">
             <h1>{name}</h1>
@@ -12,7 +14,7 @@ function IntroCard({ name, tagline, open, statusText, hint, links = [] }) {
             <p className="intro-hint">{hint}</p>
             <div className="intro-buttons">
                 <PixelButton to="/projects" label="See my work" />
-                <PixelButton href="/resume.pdf" label="Resume" />
+                {resume && <PixelButton href={resume} newTab label="Resume" />}
             </div>
             <div className="intro-links">
                 {links.map(([text, href]) => (

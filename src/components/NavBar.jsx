@@ -3,9 +3,11 @@ import { Link } from 'react-router-dom'
 import './NavBar.css'
 import PixelButton from './PixelButton.jsx'
 import MobileMenu from './MobileMenu.jsx'
+import { useContent } from '../context/ContentContext.jsx'
 
 function NavBar({ variant }) {
     const [open, setOpen] = useState(false);
+    const resume = useContent().content['contact.resume']; // PDF uploaded in Admin > Site content > Contact links
     const isPlain = variant === 'plain';
     const links = isPlain
         ? [['Projects', '/plainView#projects'], ['About', '/plainView#about'], ['Skills', '/plainView#skills'], ['Contact', '/plainView#contact']]
@@ -31,7 +33,7 @@ function NavBar({ variant }) {
                     {isPlain
                         ? <li><Link to="/">Map View</Link></li>
                         : <li><Link to="/plainView">Plain View</Link></li>}
-                    <li><a href="/resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></li>
+                    {resume && <li><a href={resume} target="_blank" rel="noopener noreferrer">Resume</a></li>}
                     {isPlain
                         ? <li><PixelButton to="/plainView#start-project" label="Start a Project" /></li>
                         : <li><PixelButton to="/start-a-project" label="Start a Project" /></li>}

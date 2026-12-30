@@ -25,13 +25,15 @@ html.map-mode, html.map-mode body {
   transform-origin: 0 0;
 }
 .map-city img { display: block; width: 100%; height: 100%; }
-/* soft edges: on short screens the map is zoomed out and its edge shows, so fade it into the background */
+/* soft edges: MapView turns each side's fade on (--fl/--fr/--ft/--fb = 80px)
+   only when that edge of the map is in view, so it blends into the background */
 .map-city {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 80px, #000 calc(100% - 80px), transparent),
-                      linear-gradient(to bottom, transparent, #000 80px, #000 calc(100% - 80px), transparent);
+  --fl: 0px; --fr: 0px; --ft: 0px; --fb: 0px;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fl), #000 calc(100% - var(--fr)), transparent),
+                      linear-gradient(to bottom, transparent, #000 var(--ft), #000 calc(100% - var(--fb)), transparent);
   -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 80px, #000 calc(100% - 80px), transparent),
-              linear-gradient(to bottom, transparent, #000 80px, #000 calc(100% - 80px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--fl), #000 calc(100% - var(--fr)), transparent),
+              linear-gradient(to bottom, transparent, #000 var(--ft), #000 calc(100% - var(--fb)), transparent);
   mask-composite: intersect;
 }
 
@@ -78,7 +80,7 @@ html.map-mode, html.map-mode body {
 /* ---- motion (only after the first paint) ----
    in:  camera flies 0.9s, place art fades in near the end, panel slides in
    out: place art fades first, camera flies back, home fades in */
-.animate .map-city { transition: transform 0.9s cubic-bezier(0.6, 0, 0.3, 1); }
+/* the camera flight itself is animated in JS (useCamera.js) so the map never shows its edge */
 .animate .map-place { transition: opacity 0.35s ease; }
 .animate .map-place.show { transition: opacity 0.4s ease 0.6s; }
 .animate .map-home { transition: opacity 0.3s ease 0.7s, visibility 0s 0.7s; }
@@ -93,7 +95,7 @@ html.map-mode, html.map-mode body {
 @keyframes fade-in { from { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate .map-city, .animate .map-place, .animate .map-home { transition: none; }
+  .animate .map-place, .animate .map-home { transition: none; }
   .animate .map-panel, .animate .map-crumb, .animate .map-deck, .animate .map-card { animation: none; }
 }
 
@@ -103,7 +105,11 @@ html.map-mode, html.map-mode body {
   .map-search { left: 12px; right: 12px; width: auto; top: 72px; }
   .map-intro { left: 0; right: 0; bottom: 0; top: auto; width: auto; }
   .map-intro .panel { width: 100%; box-sizing: border-box; border-left: 0; border-right: 0; border-bottom: 0; }
-  .map-panel, .map-card { top: 45%; left: 0; right: 0; bottom: 0; width: auto; max-width: none; }
+  .map-panel, .map-card { top: 45%; left: 0; right: 0; bottom: 0; width: auto; max-width: none; transition: top 0.3s ease; }
+  .map-panel.up, .map-card.up { top: 64px; }   /* scrolled: slides up to fill the screen */
+  .map-deck .deck { transition: top 0.3s ease; }
+  .map-deck.up .deck { top: 64px; }
+  .map-crumb.hidden-up { display: none; }  /* panel covers the map: no breadcrumb */
   .map-panel.wide { width: auto; }
   .map-panel .place-panel { border-right: 0; }
   .map-card .panel { height: 100%; overflow-y: auto; border-left: 0; border-right: 0; border-bottom: 0; }

@@ -2,10 +2,12 @@ import './MobileMenu.css';
 import { Link } from 'react-router-dom';
 import { createPortal } from 'react-dom';
 import PixelButton from './PixelButton.jsx';
+import { useContent } from '../context/ContentContext.jsx';
 
 // Full-screen phone menu. NavBar decides when it's open.
 // isPlain = links go to sections of the plain view page (works from any page).
 function MobileMenu({ open, onClose, isPlain }) {
+    const resume = useContent().content['contact.resume']; // uploaded PDF
     if (!open) return null;
 
     const pages = isPlain
@@ -28,7 +30,7 @@ function MobileMenu({ open, onClose, isPlain }) {
                 {isPlain
                     ? <PixelButton to="/plainView#start-project" label="Start a project" full onClick={onClose} />
                     : <PixelButton to="/start-a-project" label="Start a project" full onClick={onClose} />}
-                <PixelButton href="/resume.pdf" label="Resume" full />
+                {resume && <PixelButton href={resume} newTab label="Resume" full />}
             </div>
             {isPlain
                 ? <PixelButton className="mobile-menu-switch" to="/" label="Map view" onClick={onClose}/>

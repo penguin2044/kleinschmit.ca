@@ -5,7 +5,6 @@ import Layout from './components/Layout.jsx'
 import Privacy from './pages/Privacy.jsx'
 import MapView from './map/MapView.jsx'
 import PlainView from './pages/PlainView.jsx'
-import ComponentsTest from './pages/ComponentsTest.jsx'
 import { AdminProvider } from './admin/AdminContext.jsx'
 import { EditProvider } from './edit/EditContext.jsx'
 import AdminLayout from './admin/AdminLayout.jsx'
@@ -43,7 +42,6 @@ function App() {
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/plainView" element={<PlainView />} />
 
-          <Route path="/components-test" element={<ComponentsTest />} />
           <Route path="/admin/login" element={<AdminLogin />} />
         </Route>
 

@@ -23,6 +23,14 @@ export const SECTIONS = [
         ],
     },
     {
+        group: 'Everywhere', id: 'season', name: 'Season', view: '/',
+        summary: 'Auto (by date) or pin one season to test its colours and map art',
+        fields: [
+            { key: 'season.mode', label: 'Season', type: 'toggle',
+              options: [['auto', 'Auto'], ['winter', 'Winter'], ['spring', 'Spring'], ['summer', 'Summer'], ['fall', 'Fall']] },
+        ],
+    },
+    {
         group: 'Everywhere', id: 'contact-links', name: 'Contact links', view: '/plainView#contact',
         summary: 'Phone (Book a call) · Email · GitHub · LinkedIn · Resume PDF',
         fields: [

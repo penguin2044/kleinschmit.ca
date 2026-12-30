@@ -33,6 +33,7 @@
 }
 .edge-hint.beside { transform: translate(0, -50%); }     /* left edge of hint next to pin */
 .edge-hint.edge   { transform: translate(-50%, -50%); }  /* centred on the clamped spot */
+.edge-hint.below  { transform: translate(0, -50%); }     /* under the pin, a little to the right */
 
 /* pixel ">" arrow: 5 squares of 2px, points right before rotating */
 .edge-hint .arrow {

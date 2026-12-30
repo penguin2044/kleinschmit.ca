@@ -4,7 +4,9 @@
 
 /* season map image across the top, behind the page (Figma: 1440x560 under the nav) */
 .plain-bg {
-  background: var(--plain-map) top center / 1440px 560px no-repeat;
+  /* full width like Figma: at least 1440px wide, wider screens stretch it edge to edge */
+  background: var(--plain-map) top center / max(1440px, 100%) auto no-repeat;
+  image-rendering: pixelated; /* keep the 4px map blocks crisp when it's scaled up */
 }
 
 .plain-page {

@@ -4,6 +4,7 @@ import PixelButton from '../../components/PixelButton.jsx';
 import { PlaceTitle } from './PlacePanel.jsx';
 import useText from './useText.js';
 import { E } from '../../edit/Editable.jsx';
+import { SHOW_SEARCH } from '../places.js';
 import './panels.css';
 
 // Figma 11 — Traverse Bay easter egg card
@@ -27,7 +28,7 @@ export function NotFoundCard() {
             <p className="place-helper"><E k="notfound.text" fallback="You wandered off the edge of the map. This part of Winnipeg hasn't been drawn yet." multiline /></p>
             <div className="place-buttons">
                 <PixelButton to="/" label="Back to the map" />
-                <PixelButton to="/?search=1" label="Search the site" />
+                {SHOW_SEARCH && <PixelButton to="/?search=1" label="Search the site" />}
             </div>
         </Panel>
     );

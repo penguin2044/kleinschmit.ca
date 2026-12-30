@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import CloseButton from './CloseButton.jsx';
 import './Lightbox.css';
+import useSwipe from '../hooks/useSwipe.js';
 
 // Full-size screenshot popup (Figma: 05c).
 // Arrow keys flip, Esc or clicking outside closes.
@@ -9,6 +10,7 @@ function Lightbox({ images, index, onChange, onClose, title }) {
     const count = images.length;
     const pad = (n) => String(n).padStart(2, '0');
     const go = (step) => onChange((index + step + count) % count);
+    const swipe = useSwipe(() => go(1), () => go(-1));
 
     useEffect(() => {
         function onKey(e) {
@@ -31,7 +33,7 @@ function Lightbox({ images, index, onChange, onClose, title }) {
                     <p className="lightbox-caption">{caption}</p>
                     <CloseButton onClick={onClose} />
                 </div>
-                <div className="lightbox-stage">
+                <div className="lightbox-stage" {...(count > 1 ? swipe : {})}>
                     {count > 1 && <button type="button" className="lightbox-arrow prev" aria-label="Previous" onClick={() => go(-1)}>&lt;</button>}
                     <img src={img.file_path} alt={img.alt_text || ''} />
                     {count > 1 && <button type="button" className="lightbox-arrow next" aria-label="Next" onClick={() => go(1)}>&gt;</button>}

@@ -10,6 +10,9 @@
   display: flex;
   flex-wrap: wrap;
   gap: 24px;
+  box-sizing: border-box;
+  width: min(1040px, 100% - 48px);   /* lines up with the plain page column */
+  margin: 0 auto 32px;
   padding-top: 16px;
   border-top: 1px solid var(--accent-12);
   font: 400 12px 'Manrope', sans-serif;
@@ -30,3 +33,7 @@
 }
 /* hover */
 .footer a:hover { color: var(--accent); }
+
+@media (max-width: 700px) {
+  .footer.plain { width: calc(100% - 32px); gap: 12px 24px; }
+}

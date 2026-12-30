@@ -1,0 +1,27 @@
+{
+  "name": "kleinschmit-ca-server",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch --env-file=.env index.js",
+    "start": "node --env-file=.env index.js",
+    "db:setup": "node --env-file=.env scripts/setup-db.js",
+    "admin:create": "node --env-file=.env scripts/create-admin.js",
+    "db:check": "node --env-file=.env scripts/check-db.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "connect-pg-simple": "^10.0.0",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.7.6",
+    "express-session": "^1.19.0",
+    "helmet": "^9.0.0",
+    "image-size": "^2.4.0",
+    "multer": "^2.5.0",
+    "nodemailer": "^11.4.1",
+    "otplib": "^13.6.0",
+    "pg": "^8.16.0",
+    "qrcode-terminal": "^0.12.0"
+  }
+}

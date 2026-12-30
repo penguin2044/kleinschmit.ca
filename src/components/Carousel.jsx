@@ -6,7 +6,9 @@ import './Carousel.css';
 function Carousel({ title, items = [], perView = 4, renderItem }) {
     const [start, setStart] = useState(0);
     const total = items.length;
-    const count = Math.min(perView, total);
+    // phones only have room for one card at a time
+    const fits = typeof window !== 'undefined' && window.innerWidth < 700 ? 1 : perView;
+    const count = Math.min(fits, total);
     const visible = Array.from({ length: count }, (_, i) => items[(start + i) % total]);
     const pad = (n) => String(n).padStart(2, '0');
 

@@ -1,0 +1,187 @@
+/* Shared admin styles (winter colours, from the admin screens in Figma) */
+.admin {
+  display: flex;
+  min-height: 100vh;
+  background: var(--map-bg);
+}
+.admin-main {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 36px 48px 64px;
+}
+.admin-loading { padding: 48px; color: #5c6b75; }
+
+/* page header: title left, button right */
+.admin-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.admin-head h1 { margin: 0; font: 800 28px 'Manrope', sans-serif; color: #172129; }
+.admin-crumb {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 6px;
+  font: 400 13px 'Manrope', sans-serif;
+  color: #5c6b75;
+}
+.admin-crumb a { font-weight: 700; color: var(--accent); text-decoration: none; }
+
+/* text buttons used in tables: Edit / Delete */
+.admin-link {
+  padding: 0;
+  border: none;
+  background: none;
+  font: 700 14px 'Manrope', sans-serif;
+  color: #172129;
+  text-decoration: none;
+  cursor: pointer;
+}
+.admin-link.muted { font-weight: 400; color: #5c6b75; }
+.admin-link.danger:hover,
+.admin-link.muted:hover { color: #b4463c; }
+.admin-link:hover { color: var(--accent); }
+.admin-actions { display: flex; gap: 16px; }
+
+/* small status chip (Published / Draft / On / Off) */
+.admin-chip {
+  display: inline-block;
+  padding: 4px 10px;
+  border: none;
+  background: var(--accent-12);
+  font: 400 12px 'Manrope', sans-serif;
+  color: #172129;
+}
+.admin-chip.on { background: var(--accent); color: #fff; }
+button.admin-chip { cursor: pointer; }
+.admin-chip.off { color: #5c6b75; }
+
+.admin-thumb {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 40px;
+  object-fit: cover;
+  background: var(--accent-16);
+  font: 400 7px 'Silkscreen', sans-serif;
+  color: var(--accent);
+}
+.admin-drag { cursor: grab; color: #5c6b75; font-weight: 700; user-select: none; }
+.data-row.dragging { opacity: 0.4; }
+
+.admin-error { margin: 0 0 16px; font: 400 13px 'Manrope', sans-serif; color: #b4463c; }
+.admin-empty { padding: 24px; font: 400 14px 'Manrope', sans-serif; color: #5c6b75; }
+
+/* form layout on edit pages */
+.admin-form { display: flex; flex-direction: column; gap: 16px; max-width: 1000px; }
+.admin-two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.admin-stack { display: flex; flex-direction: column; gap: 16px; }
+.admin-label {
+  display: block;
+  margin-bottom: 6px;
+  font: 400 10px 'Silkscreen', sans-serif;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.admin-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.admin-chips button {
+  padding: 6px 10px;
+  border: 1px solid var(--accent-30);
+  background: var(--surface-70);
+  font: 400 13px 'Manrope', sans-serif;
+  color: #5c6b75;
+  cursor: pointer;
+}
+.admin-chips button[aria-pressed="true"] { border-color: var(--accent); background: var(--surface); color: #172129; font-weight: 600; }
+
+/* dashed drop / add boxes */
+.admin-drop {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 46px;
+  padding: 12px;
+  border: 1.5px dashed var(--accent-30);
+  background: none;
+  font: 700 14px 'Manrope', sans-serif;
+  color: var(--accent);
+  cursor: pointer;
+}
+.admin-drop.big { min-height: 145px; font: 400 9px 'Silkscreen', sans-serif; text-transform: uppercase; }
+.admin-drop.over { border-color: var(--accent); background: var(--accent-12); }
+
+/* screenshots on the project form */
+.admin-shots { display: flex; flex-wrap: wrap; gap: 10px; }
+.admin-shot { position: relative; }
+.admin-shot img { display: block; width: 150px; height: 95px; object-fit: cover; border: 1px solid var(--accent-30); }
+.admin-shot.main img { width: 100%; height: 145px; }
+.admin-shot button {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  padding: 2px 7px;
+  border: none;
+  background: rgba(23, 33, 41, 0.7);
+  font: 400 12px 'Manrope', sans-serif;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* repeat lists on Site content pages */
+.admin-list { display: flex; flex-direction: column; gap: 10px; }
+.admin-list .repeatable-item.dragging { opacity: 0.4; }
+
+/* media grid */
+.admin-media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(208px, 1fr)); gap: 10px; }
+.admin-media-grid .media-tile { width: auto; cursor: pointer; }
+.admin-media-grid .media-tile:hover { border-color: var(--accent); }
+.admin-media-grid .media-tile.unused { opacity: 0.6; }
+
+/* messages */
+.admin-filters { display: flex; gap: 6px; margin: -12px 0 20px; }
+.admin-messages { display: grid; grid-template-columns: 440px 1fr; gap: 30px; align-items: start; }
+.admin-message-actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.admin-message-actions .pixel-button { width: 100%; }
+.admin-message-actions .danger { --c: #b4463c; color: #b4463c; }
+
+.save-bar { margin-top: 8px; }
+
+@media (max-width: 900px) {
+  .admin { flex-direction: column; }
+  .admin .sidebar { width: 100%; min-height: 0; }
+  .admin-main { padding: 24px 16px 48px; }
+  .admin-two, .admin-messages { grid-template-columns: 1fr; }
+}
+
+/* projects table columns: drag | cover | title | status | featured | actions */
+.projects-grid { grid-template-columns: 24px 64px minmax(0, 1fr) 120px 120px 160px; }
+
+/* upload form + media picker */
+.upload-form { display: flex; flex-direction: column; gap: 14px; }
+.upload-preview { max-width: 100%; max-height: 220px; object-fit: contain; align-self: flex-start; border: 1px solid var(--accent-30); }
+.admin-media-grid.picker { max-height: 60vh; overflow-y: auto; }
+.picker-item { padding: 0; border: none; background: none; text-align: left; cursor: pointer; }
+.picker-item:hover .media-tile { border-color: var(--accent); }
+.save-bar-save:disabled { opacity: 0.6; cursor: wait; }
+
+/* site content list */
+.content-grid { grid-template-columns: 200px minmax(0, 1fr) 120px 60px; min-height: 48px; }
+.content-summary { font-size: 13px; color: #5c6b75; }
+.content-group {
+  padding: 8px 16px 4px;
+  background: var(--accent-12);
+  border-top: 1px solid var(--accent-30);
+  font: 400 9px 'Silkscreen', sans-serif;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.photo-clear { margin-top: 6px; font-size: 12px; }
+.admin-list .repeatable-fields { flex-wrap: wrap; }
+.admin-list .repeatable-fields > * { min-width: 200px; }
+
+.tags-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 160px 140px; min-height: 48px; }

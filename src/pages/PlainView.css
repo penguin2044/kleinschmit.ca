@@ -1,0 +1,141 @@
+/* Plain view — 1:1 with the "16 Plain fallback" frame in Figma.
+   Colours come from the Fall season (body.season-fall in styles/seasons.css).
+   Page class is "plain-page" so it never clashes with the nav/footer "plain" variant. */
+
+/* season map image across the top, behind the page (Figma: 1440x560 under the nav) */
+.plain-bg {
+  background: var(--plain-map) top center / 1440px 560px no-repeat;
+}
+
+.plain-page {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  box-sizing: border-box;
+  width: min(1040px, 100% - 48px);
+  margin: 0 auto;
+  padding: 86px 0 48px;          /* page starts 86px below the nav, over the map */
+}
+.plain-status { padding: 48px; text-align: center; color: #5c6b75; }
+.plain-page section { scroll-margin-top: 80px; }
+
+.plain-page h2 { margin: 0; font: 800 24px 'Manrope', sans-serif; color: #172129; }
+.plain-section { display: flex; flex-direction: column; gap: 14px; }
+
+/* glass card used by Hero, About, Start a project, Contact */
+.plain-panel {
+  box-sizing: border-box;
+  background: var(--surface-70);
+  border: 1px solid var(--accent-30);
+}
+
+/* hero */
+.plain-hero { display: flex; flex-direction: column; gap: 14px; padding: 32px; }
+.plain-hero h1 { margin: 0; font: 800 44px 'Manrope', sans-serif; color: #172129; }
+.plain-hero p { margin: 0; font: 400 18px 'Manrope', sans-serif; color: #5c6b75; }
+
+/* button rows: "fill" = buttons share the width equally (hero, form, contact) */
+.plain-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.plain-buttons.fill > * { flex: 1 1 0; }
+
+/* grids */
+.plain-grid { display: grid; gap: 20px; }
+.plain-grid.three { grid-template-columns: repeat(3, 1fr); }
+.plain-grid.two { grid-template-columns: repeat(2, 1fr); }
+
+/* services strip: 16px gaps, plain-style cards */
+#services .carousel-track { gap: 16px; }
+.plain-page .service-card { gap: 8px; padding: 14px; background: var(--surface-70); }
+.plain-page .service-card h3 { font-weight: 800; }
+
+/* about */
+.plain-about { display: flex; align-items: center; gap: 24px; padding: 24px; }
+.plain-photo {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 180px;
+  height: 180px;
+  background: var(--accent-16);
+  font: 400 13px 'Manrope', sans-serif;
+  color: #5c6b75;
+}
+.plain-about-text { display: flex; flex-direction: column; gap: 14px; }
+.plain-about-text p { margin: 0; font: 400 15px/1.6 'Manrope', sans-serif; color: #33424c; }
+
+/* start a project */
+.plain-form-section { padding: 32px; gap: 16px; }
+.plain-form-section h2 { font-size: 22px; }
+.plain-sub,
+.plain-helper { margin: 0; font: 400 13px 'Manrope', sans-serif; color: #5c6b75; }
+.plain-helper { color: #172129; }
+.plain-form { display: flex; flex-direction: column; gap: 16px; }
+.plain-row { display: grid; gap: 20px; }
+.plain-row.three { grid-template-columns: repeat(3, 1fr); }
+.plain-row.two { grid-template-columns: repeat(2, 1fr); }
+.plain-honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.plain-sent { margin: 0; font: 700 15px 'Manrope', sans-serif; color: var(--accent); }
+.plain-error { margin: 0; font: 400 13px 'Manrope', sans-serif; color: #b4463c; }
+.plain-form .pixel-button:disabled { opacity: 0.6; cursor: wait; }
+
+/* plain-view form look: Manrope labels, 40px boxes (map view keeps the Silkscreen labels) */
+.plain-page .text-field label,
+.plain-page .text-area label,
+.plain-page .select label,
+.plain-page .choice-tiles label {
+  font: 600 12px 'Manrope', sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #5c6b75;
+}
+.plain-page .text-field input,
+.plain-page .select select { height: 40px; background: var(--surface-70); }
+.plain-page .text-area textarea { min-height: 90px; background: var(--surface-70); }
+.plain-page .select::after { bottom: 13px; }
+
+/* "What do you need?" = wrap of small chips in plain view */
+.plain-page .choice-tiles { gap: 8px; }
+.plain-page .tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: none;
+  overflow: visible;
+  padding: 0;
+}
+.plain-page .choice-tile,
+.plain-page .choice-tile.selected {
+  height: auto;
+  padding: 4px 10px;
+  border: none;
+  background: var(--accent-12);
+  font: 400 12px 'Manrope', sans-serif;
+  color: #172129;
+}
+.plain-page .choice-tile.selected { background: var(--accent); color: #fff; }
+
+/* contact */
+.plain-contact { padding: 24px; }
+.plain-contact .pixel-button { padding: 8px 14px; }
+
+/* phones: everything stacks */
+@media (max-width: 700px) {
+  .plain-bg { background-size: 1000px auto; }
+  .plain-page { width: calc(100% - 32px); padding-top: 32px; }
+  .plain-hero { padding: 24px; }
+  .plain-hero h1 { font-size: 32px; }
+  .plain-grid.three,
+  .plain-grid.two,
+  .plain-row.three,
+  .plain-row.two { grid-template-columns: 1fr; }
+  .plain-buttons.fill { flex-direction: column; }
+  .plain-about { flex-direction: column; align-items: flex-start; }
+  .plain-form-section { padding: 24px; }
+}
+
+/* privacy policy (Figma 20) */
+.privacy-page { padding-top: 56px; min-height: calc(100vh - 64px); }
+.privacy { display: flex; flex-direction: column; gap: 10px; max-width: 976px; }
+.privacy h1 { margin: 0; font: 800 24px 'Manrope', sans-serif; color: #172129; }
+.privacy-updated { margin: 0 0 12px; font: 400 12px 'Manrope', sans-serif; color: #5c6b75; }
+.privacy-text { font: 400 14px/1.7 'Manrope', sans-serif; color: #33424c; white-space: pre-line; }

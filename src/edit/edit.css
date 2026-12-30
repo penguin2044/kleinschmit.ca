@@ -1,0 +1,60 @@
+/* edit mode (Figma 09): dashed outline + "Edit" chip on hover */
+.edit-text { position: relative; cursor: text; outline: 1px dashed transparent; outline-offset: 3px; }
+.edit-text:hover, .edit-text:focus { outline-color: var(--accent); }
+.edit-text.drafted { outline-color: var(--accent-30); }
+.edit-chip {
+  display: none;
+  margin-left: 8px;
+  padding: 2px 6px;
+  background: var(--accent);
+  font: 500 11px 'Manrope', sans-serif;
+  color: #fff;
+  vertical-align: middle;
+}
+.edit-text:hover .edit-chip, .edit-text:focus .edit-chip { display: inline-block; }
+.edit-empty { opacity: 0.6; }
+.edit-input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--accent);
+  background: var(--surface-85);
+  font: inherit;
+  color: inherit;
+}
+textarea.edit-input { resize: vertical; font-size: 14px; }
+
+.edit-photo { position: relative; }
+.edit-photo-buttons { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 6px; }
+.edit-photo-buttons button {
+  padding: 6px 12px;
+  border: 1px solid var(--accent);
+  background: var(--surface-85);
+  font: 700 12px 'Manrope', sans-serif;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+/* small photo: buttons beside it */
+.edit-photo.inline { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+.edit-photo.inline .edit-photo-buttons { position: static; flex-direction: column; }
+
+/* admin bar on the live site; its toasts sit above it */
+.edit-bar .toast { bottom: 96px; }
+.edit-bar { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 150; }
+.edit-pin-handle {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border: 2px dashed var(--accent);
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+  z-index: 3;
+}
+.edit-pin-handle:active { cursor: grabbing; }
+@media (max-width: 700px) {
+  .edit-bar { left: 8px; right: 8px; bottom: 8px; transform: none; }
+  .edit-bar .admin-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 12px; }
+}

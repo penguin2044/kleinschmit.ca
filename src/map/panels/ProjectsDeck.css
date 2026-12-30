@@ -1,0 +1,81 @@
+/* Figma 04: header top-left, cards ~620px wide in a sideways row, bar under them */
+.deck {
+  position: absolute;
+  top: 88px;
+  left: 24px;
+  right: 0;
+  bottom: 88px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.deck-head { display: flex; flex-direction: column; gap: 6px; max-width: 560px; }
+.deck-head h1 { margin: 0; font: 800 40px 'Manrope', sans-serif; color: #172129; }
+.deck-head p { margin: 0; font: 400 15px 'Manrope', sans-serif; color: #5c6b75; }
+
+.deck-track {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 24px;
+  padding-right: 24px;
+  align-items: flex-start; /* cards are as tall as their content, not the whole row */
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.deck-card {
+  flex: 0 0 min(620px, calc(100vw - 48px));
+  display: flex;
+  flex-direction: column;
+  scroll-snap-align: start;
+  overflow: hidden;
+}
+.deck-shot {
+  flex: none;
+  height: clamp(80px, calc(100vh - 530px), 300px); /* Figma: ~300px; shorter on short screens so the buttons fit */
+  display: grid;
+  place-items: center;
+  background: var(--accent-16);
+  font: 400 10px 'Silkscreen', sans-serif;
+  text-transform: uppercase;
+  color: var(--accent);
+  overflow: hidden;
+}
+.deck-shot { text-decoration: none; }
+.deck-shot img { width: 100%; height: 100%; object-fit: cover; }
+.deck-body { display: flex; flex-direction: column; gap: 12px; padding: 24px; }
+.deck-body h2 { margin: 0; font: 800 24px 'Manrope', sans-serif; color: #172129; }
+.deck-body p { margin: 0; font: 400 14px 'Manrope', sans-serif; color: #5c6b75; }
+.deck-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.deck-spacer { flex: 1; }
+.deck-github { display: grid; place-items: center; width: 44px; height: 44px; color: var(--accent); }
+.deck-github:hover { color: #172129; }
+
+.deck-bar { display: flex; align-items: center; gap: 16px; padding-right: 24px; }
+.deck-count { white-space: nowrap; font: 400 18px 'Silkscreen', sans-serif; color: var(--accent); }
+.deck-dots { display: flex; gap: 6px; }
+.deck-dots button { width: 12px; height: 12px; padding: 0; border: 0; background: var(--accent-30); cursor: pointer; }
+.deck-dots button.on { width: 32px; background: var(--accent); }
+.deck-list { margin-left: auto; font: 700 18px 'Manrope', sans-serif; color: var(--accent); }
+.deck-arrow { width: 36px; height: 36px; padding: 0; border: 0; background: none; color: var(--accent); font: 400 20px 'Silkscreen', sans-serif; cursor: pointer; }
+
+/* phones (Figma M-D04): the deck is a bottom sheet, cards stacked and scrolled up/down */
+@media (max-width: 700px) {
+  .deck {
+    top: 45%; left: 0; right: 0; bottom: 0;
+    gap: 16px;
+    padding: 20px 16px 24px;
+    overflow-y: auto;
+    border-image: var(--theme-panel) 24 fill / 24px round;
+  }
+  .deck-head h1 { font-size: 32px; }
+  .deck-track { flex: none; flex-direction: column; overflow: visible; padding-right: 0; scroll-snap-type: none; gap: 16px; }
+  .deck-card { flex: none; }
+  .deck-shot { flex: none; height: 180px; }
+  .deck-body { padding: 16px; }
+  .deck-bar { padding-right: 0; }
+  .deck-count, .deck-dots, .deck-arrow { display: none; }
+  .deck-list { margin-left: 0; font-size: 14px; }
+}

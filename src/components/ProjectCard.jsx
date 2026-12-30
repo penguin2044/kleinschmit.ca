@@ -11,7 +11,7 @@ function ProjectCard({ project }) {
                 : <div className="project-cover placeholder">Cover</div>}
             <h3>{title}</h3>
             <p>{summary}</p>
-            <Link to={`/project/${slug}`}>View project &gt;</Link>
+            <Link to={`/projects/${slug}`}>View project &gt;</Link>
         </article>
     );
 }

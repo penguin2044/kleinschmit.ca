@@ -1,0 +1,123 @@
+/* Season colours. :root (index.css) holds Winter.
+   Layout puts a season class on <body>; it overrides the same variables,
+   so every component (and the phone menu) recolours by itself.
+   Values come straight from the Season variables in Figma.
+   useSeason picks the season by date (Dec–Feb winter, Mar–May spring, Jun–Aug summer, Sep–Nov fall). */
+
+body.season-fall {
+  --accent: #8a5a12;
+  --accent-12: #8a5a121f;
+  --accent-16: #8a5a1229;
+  --accent-20: #8a5a1233;
+  --accent-30: #8a5a124d;
+
+  --surface: #f8f1e8;
+  --surface-12: #f8f1e81f;
+  --surface-45: #f8f1e873;
+  --surface-50: #f8f1e880;
+  --surface-55: #f8f1e88c;
+  --surface-60: #f8f1e899;
+  --surface-70: #f8f1e8b2;
+  --surface-82: #f8f1e8d1;
+  --surface-85: #f8f1e8d9;
+
+  --fog-haze: #e5d4c44d;
+  --fog-tint: #ff9d0038;
+
+  --map-bg: #f6f1ea;
+  --map-green: #ede0d0;
+  --map-grass: #ede0d0;
+  --map-park-accent: #e5d4c0;
+  --map-water: #d9e1e5;
+  --map-building: #ebe2d7;
+  --map-building-alt: #e4d9cc;
+  --map-building-dark: #d0c0ad;
+  --map-building-outline: #d6c8b8;
+  --map-plaza: #f0e8de;
+  --map-road-casing: #ddd2c5;
+  --map-road-casing-alt: #d8ccbe;
+  --map-rail: #d9cdbf;
+
+  --theme-panel: url('/theme/fall/panel.png');
+  --plain-map: url('/theme/fall/plain-map.png');
+
+  background: var(--map-bg);
+}
+
+body.season-spring {
+  --accent: #3a7a4c;
+  --accent-12: #3a7a4c1f;
+  --accent-16: #3a7a4c29;
+  --accent-20: #3a7a4c33;
+  --accent-30: #3a7a4c4d;
+
+  --surface: #eff5f1;
+  --surface-12: #eff5f11f;
+  --surface-45: #eff5f173;
+  --surface-50: #eff5f180;
+  --surface-55: #eff5f18c;
+  --surface-60: #eff5f199;
+  --surface-70: #eff5f1b2;
+  --surface-82: #eff5f1d1;
+  --surface-85: #eff5f1d9;
+
+  --fog-haze: #d6e8db4d;
+  --fog-tint: #2de05a38;
+  --map-bg: #f1f5f2;
+  --map-green: #dce6d6;
+  --map-grass: #dce6d6;
+  --map-park-accent: #eef1ee;
+  --map-water: #c6d5de;
+  --map-building: #dfe6e0;
+  --map-building-alt: #d7e0d9;
+  --map-building-dark: #bfcdc3;
+  --map-building-outline: #c8d4cb;
+  --map-plaza: #e6ece7;
+  --map-road-casing: #d3dcd5;
+  --map-road-casing-alt: #ced8d0;
+  --map-rail: #cdd8d0;
+
+  --theme-panel: url('/theme/spring/panel.png');
+  --plain-map: url('/theme/spring/plain-map.png');
+
+  background: var(--map-bg);
+}
+
+body.season-summer {
+  --accent: #2a5da8;
+  --accent-12: #2a5da81f;
+  --accent-16: #2a5da829;
+  --accent-20: #2a5da833;
+  --accent-30: #2a5da84d;
+
+  --surface: #f1f6ec;
+  --surface-12: #f1f6ec1f;
+  --surface-45: #f1f6ec73;
+  --surface-50: #f1f6ec80;
+  --surface-55: #f1f6ec8c;
+  --surface-60: #f1f6ec99;
+  --surface-70: #f1f6ecb2;
+  --surface-82: #f1f6ecd1;
+  --surface-85: #f1f6ecd9;
+
+  --fog-haze: #ccede54d;
+  --fog-tint: #78d07838;
+  --map-bg: #f2f5ee;
+  --map-green: #dfead8;
+  --map-grass: #dfead8;
+  --map-park-accent: #d4e2cc;
+  --map-water: #d0e1e6;
+  --map-building: #e3e8dc;
+  --map-building-alt: #dbe2d3;
+  --map-building-dark: #c3cfba;
+  --map-building-outline: #cbd5c2;
+  --map-plaza: #e8ede2;
+  --map-road-casing: #d6ddcf;
+  --map-road-casing-alt: #d1d9c9;
+  --map-rail: #cdd6c5;
+
+  --theme-panel: url('/theme/summer/panel.png');
+  --plain-map: url('/theme/summer/plain-map.png');
+
+  background: var(--map-bg);
+}

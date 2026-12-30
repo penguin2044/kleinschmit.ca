@@ -10,11 +10,17 @@
 }
 .sidebar-title { font: 800 16px 'Manrope', sans-serif; color: #172129; }
 .sidebar nav { display: flex; flex-direction: column; gap: 6px; }
-.sidebar a {
+.sidebar a,
+.sidebar button {
   padding: 10px 12px;
+  border: none;
+  background: none;
+  text-align: left;
   font: 400 14px 'Manrope', sans-serif;
   color: #5c6b75;
   text-decoration: none;
+  cursor: pointer;
 }
-.sidebar a:hover { color: var(--accent); }
+.sidebar a:hover,
+.sidebar button:hover { color: var(--accent); }
 .sidebar a.active { background: var(--accent); color: #fff; font-weight: 800; }

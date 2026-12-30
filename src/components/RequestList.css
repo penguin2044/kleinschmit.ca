@@ -1,0 +1,35 @@
+.request-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--accent-30);
+}
+.request-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 64px;
+  padding: 0 14px;
+  border: none;
+  border-top: 1px solid var(--accent-30);
+  background: var(--surface-70);
+  text-align: left;
+  cursor: pointer;
+}
+.request-list li:first-child .request-row { border-top: none; }
+.request-row.selected,
+.request-row:hover { background: var(--accent-12); }
+.request-dot { width: 8px; height: 8px; flex-shrink: 0; border-radius: 50%; }
+.request-dot.unread { background: var(--accent); }
+.request-who { display: flex; flex-direction: column; gap: 2px; margin-right: auto; }
+.request-who strong { font: 800 14px 'Manrope', sans-serif; color: #172129; }
+.request-who span { font: 400 12px 'Manrope', sans-serif; color: #5c6b75; }
+.request-status {
+  padding: 4px 10px;
+  background: var(--accent-12);
+  font: 400 12px 'Manrope', sans-serif;
+  color: #172129;
+}
+.request-status.won { background: var(--accent); color: #fff; }

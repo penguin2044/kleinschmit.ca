@@ -22,3 +22,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# API secrets + generated files
+server/.env
+Claude outputs/
+
+# uploaded files (keep the folder)
+server/uploads/*
+!server/uploads/.gitkeep

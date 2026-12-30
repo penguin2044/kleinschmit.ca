@@ -1,0 +1,131 @@
+/* Place panels (Figma 06/07/08/13/14): 420px glass card under the nav,
+   body padded 24px, scrolls inside when taller than the screen */
+.place-panel { height: 100%; padding: 0; }
+.place-panel .place-scroll { height: 100%; overflow-y: auto; scrollbar-width: thin; }
+.place-photo { position: relative; --photo-h: 150px; }
+.place-photo .header-image { height: var(--photo-h); }
+.place-caption {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  font: 500 12px 'Manrope', sans-serif;
+  color: var(--accent);
+}
+.place-body { display: flex; flex-direction: column; gap: 14px; padding: 20px 24px 24px; }
+
+.place-title { display: flex; flex-direction: column; gap: 8px; }
+.place-title h1 { margin: 0; font: 800 28px/1.15 'Manrope', sans-serif; color: #172129; }
+.place-title p { margin: 0; font: 400 13px/1.4 'Manrope', sans-serif; color: #5c6b75; }
+.place-eyebrow { font: 400 10px 'Silkscreen', sans-serif; text-transform: uppercase; color: var(--accent); }
+
+.place-divider { width: 100%; margin: 0; border: 0; border-top: 1px solid var(--accent-30); }
+.place-label {
+  display: flex;
+  justify-content: space-between;
+  font: 400 10px 'Silkscreen', sans-serif;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.place-text { margin: 0; font: 400 13px/1.55 'Manrope', sans-serif; color: #33424c; white-space: pre-line; }
+.place-helper, .place-small { margin: 0; font: 400 13px 'Manrope', sans-serif; color: #5c6b75; }
+.place-small { font-size: 12px; }
+.place-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font: 400 13px 'Manrope', sans-serif; color: #5c6b75; }
+
+.place-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.place-buttons .pixel-button { width: 100%; }
+
+/* about */
+.about-intro { display: flex; gap: 14px; align-items: flex-start; }
+.about-photo { flex: 0 0 72px; width: 72px; height: 72px; object-fit: cover; }
+.about-photo.placeholder { display: grid; place-items: center; background: var(--accent-16); font: 400 13px 'Manrope', sans-serif; color: #5c6b75; }
+
+/* skills: pills with a hover popover */
+.skill-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.skill-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  background: var(--surface-55);
+  border: 1px solid var(--accent-30);
+  font: 600 12px 'Manrope', sans-serif;
+  color: #172129;
+}
+.skill-pill[tabindex]:hover, .skill-pill[tabindex]:focus { border-color: var(--accent); outline: none; }
+.skill-pop {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 5;
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  width: max-content;
+  max-width: 260px;
+  padding: 10px 11px;
+  background: var(--surface-85);
+  border: 1px solid var(--accent-30);
+  backdrop-filter: blur(8px);
+  font: 400 12px 'Manrope', sans-serif;
+}
+.skill-pop strong { font-weight: 600; }
+.skill-pop a { color: var(--accent); }
+.skill-pill:hover .skill-pop, .skill-pill:focus-within .skill-pop { display: flex; }
+
+/* forms */
+.place-form { display: flex; flex-direction: column; gap: 14px; }
+.place-honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.place-status { display: flex; align-items: center; gap: 10px; font: 400 12px 'Manrope', sans-serif; color: #5c6b75; }
+.place-links { display: flex; gap: 16px; }
+.place-links a { font: 700 13px 'Manrope', sans-serif; color: var(--accent); text-decoration: none; }
+.place-links a:hover { text-decoration: underline; }
+.place-search {
+  box-sizing: border-box;
+  height: 40px;
+  padding: 0 14px;
+  background: var(--surface-70);
+  border: 1px solid var(--accent-30);
+  font: 400 14px 'Manrope', sans-serif;
+}
+.place-form .choice-tiles > label:empty { display: none; }
+
+/* services: sideways cards + steps */
+.swipe { display: flex; flex-direction: column; gap: 12px; }
+.swipe-track { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.swipe-item { flex: 0 0 300px; scroll-snap-align: start; }
+.swipe-item > * { height: 100%; box-sizing: border-box; }
+.swipe-bar { display: flex; align-items: center; gap: 8px; font: 400 10px 'Silkscreen', sans-serif; color: var(--accent); }
+.swipe-dots { display: flex; gap: 6px; margin-left: auto; }
+.swipe-dots button { width: 6px; height: 6px; padding: 0; border: 0; background: var(--accent-30); cursor: pointer; }
+.swipe-dots button.on { width: 16px; background: var(--accent); }
+.swipe-hint { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-transform: uppercase; cursor: pointer; }
+.place-steps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font: 400 13px 'Manrope', sans-serif; color: #172129; }
+.place-steps li { display: flex; align-items: center; gap: 12px; }
+.place-step-n {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--accent-30);
+  color: #5c6b75;
+}
+
+/* project side card (05b): gallery runs edge to edge at the top of the card */
+.project-panel-gallery { margin: -20px -24px 0; }
+.project-panel-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.project-panel-actions .pixel-button { flex: 1; }
+.project-panel-sections { display: flex; flex-direction: column; gap: 18px; }
+.project-panel-sections .detail-section h2 { font-size: 18px; }
+.project-panel-sections .detail-body { white-space: pre-line; font-size: 14px; }
+.project-panel-actions .deck-github { display: grid; place-items: center; width: 44px; height: 44px; color: var(--accent); }
+
+/* small floating cards (Traverse Bay, 404) */
+.small-card { display: flex; flex-direction: column; gap: 12px; padding: 20px 20px 24px; }
+.small-card-photo { width: 100%; height: 140px; object-fit: cover; }
+.small-card-big { margin: 0; font: 800 28px 'Manrope', sans-serif; text-transform: uppercase; color: #172129; }
+.small-card-link { font: 700 13px 'Manrope', sans-serif; color: var(--accent); text-decoration: none; }
+.small-card-link:hover { text-decoration: underline; }
+
+/* skill picked from search: highlighted */
+.skill-pill.found { border-color: var(--accent); background: var(--accent-16); }

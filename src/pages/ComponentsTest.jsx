@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { useContent } from '../context/ContentContext.jsx';
+import useApi from '../hooks/useApi.js';
 import Panel from '../components/Panel.jsx';
 import StatusBadge from '../components/StatusBadge.jsx';
 import IntroCard from '../components/IntroCard.jsx';
@@ -22,6 +24,10 @@ import Modal from '../components/Modal.jsx';
 import ConfirmModal from '../components/ConfirmModal.jsx';
 import Toast from '../components/Toast.jsx';
 import TextField from '../components/TextField.jsx';
+import RequestList from '../components/RequestList.jsx';
+import RequestDetail from '../components/RequestDetail.jsx';
+import PhotoField from '../components/PhotoField.jsx';
+import ListItem from '../components/ListItem.jsx';
 
 // Test page for every component — visit /components-test
 // (sample text only, swap for real content later)
@@ -37,14 +43,33 @@ function Block({ name, children }) {
 }
 
 function ComponentsTest() {
+    const { content, lists, loading, error } = useContent();
+    const projects = useApi('/api/projects');
     const [search, setSearch] = useState('');
     const [modal, setModal] = useState(false);
     const [confirm, setConfirm] = useState(false);
     const [toast, setToast] = useState(false);
+    const [selected, setSelected] = useState(1);
+    const [req, setReq] = useState({ name: 'Sam R.', business: "Sam's Bakery", email: 'sam@samsbakery.ca', phone: '204-555-0100', needs: ['Booking and appointments', 'Payments and invoicing'], budget: '$3k–5k', timeline: '1–2 months', message: 'Sample message from the start a project form.', status: 'New', notes: '' });
 
     return (
         <div style={{ padding: 32, maxWidth: 1100, background: 'var(--map-bg)' }}>
             <h1>Components test</h1>
+
+            <Block name="Live data from the API (is the server running?)">
+                {loading && <p>Loading…</p>}
+                {error && <p style={{ color: '#b4463c' }}>Can't reach the API: {error.message}. Run npm run dev in the project root.</p>}
+                {!loading && !error && (
+                    <p>
+                        {content['site.name']} · {(lists.services || []).length} services · {(lists.steps || []).length} steps · {projects.data ? projects.data.length : '…'} projects
+                    </p>
+                )}
+                {projects.data && (
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16 }}>
+                        {projects.data.map((p) => <ProjectCard key={p.slug} project={p} />)}
+                    </div>
+                )}
+            </Block>
 
             <Block name="StatusBadge"><StatusBadge open text="Open now · Available for work" /></Block>
             <Block name="Panel"><Panel className="test-panel"><div style={{ padding: 24 }}>Glass panel</div></Panel></Block>
@@ -79,7 +104,7 @@ function ComponentsTest() {
 
             <h1>Admin</h1>
             <Block name="AdminBar"><AdminBar dirty onPublish={() => setToast(true)} onDiscard={() => {}} onLogout={() => {}} /></Block>
-            <Block name="Sidebar"><div style={{ height: 320, overflow: 'hidden' }}><Sidebar /></div></Block>
+            <Block name="Sidebar"><div style={{ height: 420, overflow: 'hidden' }}><Sidebar unread={3} onLogout={() => {}} /></div></Block>
             <Block name="DataTable">
                 <DataTable
                     columns={[{ key: 'title', label: 'Title', width: '2fr' }, { key: 'status', label: 'Status' }, { key: 'updated', label: 'Updated' }]}
@@ -92,6 +117,22 @@ function ComponentsTest() {
                     <TextField label="Description" value="" onChange={() => {}} />
                 </RepeatableItem>
             </Block>
+            <Block name="RequestList (click a row)">
+                <div style={{ width: 440 }}>
+                    <RequestList selectedId={selected} onSelect={setSelected} requests={[
+                        { id: 1, name: 'Sam R.', business: "Sam's Bakery", type: 'Project request', when: 'Today', status: 'New', unread: true },
+                        { id: 2, name: 'Recruiter', business: '', type: 'Contact', when: 'Today', status: 'Replied' },
+                        { id: 3, name: 'Mike T.', business: 'MT Trucking', type: 'Project request', when: 'Today', status: 'Won' },
+                    ]} />
+                </div>
+            </Block>
+            <Block name="RequestDetail">
+                <div style={{ width: 620 }}>
+                    <RequestDetail request={req} onStatusChange={(status) => setReq({ ...req, status })} onNotesChange={(notes) => setReq({ ...req, notes })} />
+                </div>
+            </Block>
+            <Block name="PhotoField"><PhotoField label="Photo" onChoose={() => setModal(true)} /></Block>
+            <Block name="ListItem (education entries)"><ListItem text="RRC Polytech — Full Stack (2026)" onRemove={() => alert('remove')} /></Block>
             <Block name="SaveBar"><SaveBar dirty onCancel={() => {}} onSave={() => setToast(true)} /></Block>
             <Block name="Modal / ConfirmModal / Toast">
                 <button onClick={() => setModal(true)}>Open modal</button>{' '}

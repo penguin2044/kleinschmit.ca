@@ -1,0 +1,114 @@
+/* Full-screen map behind the nav. Map art is 1/4 size and scaled up with
+   crisp pixels (the Figma maps are built from 4px blocks). */
+.map-view {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: var(--map-bg);
+}
+/* map pages: no page scroll, no rubber-band bounce, map colour behind everything */
+html.map-mode, html.map-mode body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--map-bg);
+}
+/* nav floats over the map */
+.navbar { z-index: 20; }
+.map-view img { image-rendering: pixelated; user-select: none; }
+
+.map-city {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+.map-city img { display: block; width: 100%; height: 100%; }
+/* soft edges: on short screens the map is zoomed out and its edge shows, so fade it into the background */
+.map-city {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 80px, #000 calc(100% - 80px), transparent),
+                      linear-gradient(to bottom, transparent, #000 80px, #000 calc(100% - 80px), transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 80px, #000 calc(100% - 80px), transparent),
+              linear-gradient(to bottom, transparent, #000 80px, #000 calc(100% - 80px), transparent);
+  mask-composite: intersect;
+}
+
+/* zoomed place art covers the space under the nav */
+.map-place {
+  position: absolute;
+  top: 64px;
+  left: 0;
+  width: 100%;
+  height: calc(100% - 64px);
+  object-fit: cover;
+  object-position: center top;
+  opacity: 0;
+  pointer-events: none;
+}
+.map-place.show { opacity: 1; }
+
+/* home layer: pins, search, intro card */
+.map-home { position: absolute; inset: 0; pointer-events: none; }
+.map-home > * { pointer-events: auto; }
+.map-home .map-pin, .map-home .edge-hint { position: absolute; }
+.map-search { position: absolute; top: 88px; left: 24px; width: 353px; }
+.map-intro { position: absolute; top: 89px; right: 36px; width: 353px; }
+.in-place .map-home { opacity: 0; visibility: hidden; }
+
+/* place layer */
+.map-panel {
+  position: absolute;
+  top: 64px;      /* like Google Maps: right under the nav, flush left, down to the bottom */
+  left: 0;
+  bottom: 0;
+  width: 408px;
+  max-width: 100%;
+}
+.map-panel .place-panel { border-left: 0; border-bottom: 0; border-top: 0; }
+.map-panel.wide { width: 408px; }
+.map-card { position: absolute; top: 88px; left: 24px; width: 397px; max-width: calc(100% - 48px); }
+.map-view .map-pin, .map-view .edge-hint { position: absolute; }
+.map-deck { position: absolute; inset: 0; pointer-events: none; }
+.map-deck > * { pointer-events: auto; }
+
+.map-crumb { position: absolute; right: 24px; bottom: 32px; }
+
+/* ---- motion (only after the first paint) ----
+   in:  camera flies 0.9s, place art fades in near the end, panel slides in
+   out: place art fades first, camera flies back, home fades in */
+.animate .map-city { transition: transform 0.9s cubic-bezier(0.6, 0, 0.3, 1); }
+.animate .map-place { transition: opacity 0.35s ease; }
+.animate .map-place.show { transition: opacity 0.4s ease 0.6s; }
+.animate .map-home { transition: opacity 0.3s ease 0.7s, visibility 0s 0.7s; }
+.animate.in-place .map-home { transition: opacity 0.2s ease, visibility 0s 0.2s; }
+.animate .map-panel { animation: panel-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) 0.7s both; }
+.animate .map-crumb { animation: fade-in 0.3s ease 0.9s both; }
+.animate .map-deck { animation: fade-in 0.4s ease 0.7s both; }
+.animate .map-card { animation: panel-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) 0.7s both; }
+/* page you landed on: no slide */
+.animate .landed { animation: none; }
+@keyframes panel-in { from { transform: translateX(-100%); } }
+@keyframes fade-in { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate .map-city, .animate .map-place, .animate .map-home { transition: none; }
+  .animate .map-panel, .animate .map-crumb, .animate .map-deck, .animate .map-card { animation: none; }
+}
+
+/* phones (Figma M-D01…): map on top, panels are bottom sheets from 45% down,
+   breadcrumb sits under the nav and scrolls sideways */
+@media (max-width: 700px) {
+  .map-search { left: 12px; right: 12px; width: auto; top: 72px; }
+  .map-intro { left: 0; right: 0; bottom: 0; top: auto; width: auto; }
+  .map-intro .panel { width: 100%; box-sizing: border-box; border-left: 0; border-right: 0; border-bottom: 0; }
+  .map-panel, .map-card { top: 45%; left: 0; right: 0; bottom: 0; width: auto; max-width: none; }
+  .map-panel.wide { width: auto; }
+  .map-panel .place-panel { border-right: 0; }
+  .map-card .panel { height: 100%; overflow-y: auto; border-left: 0; border-right: 0; border-bottom: 0; }
+  .map-crumb { top: 72px; bottom: auto; left: 12px; right: 12px; display: flex; justify-content: center; }
+  .map-crumb .breadcrumb { max-width: 100%; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+  html.map-mode .footer.map { display: none; }
+  @keyframes panel-in { from { transform: translateY(100%); } }
+}

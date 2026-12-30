@@ -1,0 +1,17 @@
+.list-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 400 13px 'Manrope', sans-serif;
+  color: #5c6b75;
+}
+.list-item-drag { font-weight: 700; cursor: grab; }
+.list-item button {
+  padding: 0;
+  border: none;
+  background: none;
+  font: 400 15px 'Manrope', sans-serif;
+  color: #5c6b75;
+  cursor: pointer;
+}
+.list-item button:hover { color: #b4463c; }

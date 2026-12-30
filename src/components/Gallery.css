@@ -1,0 +1,67 @@
+.gallery { display: flex; flex-direction: column; gap: 14px; }
+
+/* main screenshot: full width, height follows the image (tall shots get taller, nothing cropped) */
+.gallery-main {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--accent-16);
+  cursor: zoom-in;
+}
+.gallery-main img { display: block; width: 100%; height: auto; }
+
+.gallery-bar { display: flex; align-items: center; gap: 10px; }
+.gallery-thumbs {
+  display: flex;
+  gap: 10px;
+  max-width: calc(110px * 4 + 10px * 3); /* 4 thumbs show, the rest scroll */
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.gallery-thumb {
+  flex: 0 0 110px;
+  height: 64px;
+  padding: 0;
+  border: 2px solid transparent;
+  background: var(--accent-16);
+  cursor: pointer;
+}
+.gallery-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.gallery-thumb.active { border-color: var(--accent); }
+
+.gallery-arrow {
+  flex: 0 0 32px;
+  height: 32px;
+  padding: 0;
+  background: var(--surface-70);
+  border: 1px solid var(--accent-30);
+  color: var(--accent);
+  font: 400 14px 'Silkscreen', sans-serif;
+  cursor: pointer;
+}
+.gallery-arrow:hover { border-color: var(--accent); }
+
+.gallery-count {
+  margin-left: auto;
+  font: 400 11px 'Silkscreen', sans-serif;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* side-card version (Figma 05b) */
+.gallery.card { gap: 0; }
+.gallery-pad { display: flex; flex-direction: column; gap: 14px; padding: 20px 24px 0; }
+.gallery.card .gallery-thumbs { max-width: none; gap: 8px; }
+.gallery.card .gallery-thumb { flex: 0 0 calc((100% - 24px) / 4); height: 64px; }
+.gallery.card .gallery-bar { gap: 12px; }
+.gallery-count.big { margin-left: 0; font-size: 18px; }
+.gallery-dots { display: flex; gap: 6px; flex: 1; }
+.gallery-dots span { width: 12px; height: 12px; background: var(--accent-30); }
+.gallery-dots span.on { width: 32px; background: var(--accent); }
+.gallery-flip { padding: 4px 8px; border: 0; background: none; color: var(--accent); font: 400 18px 'Silkscreen', sans-serif; cursor: pointer; }
+
+@media (max-width: 700px) {
+  .gallery-thumb { flex-basis: 72px; height: 44px; }
+  .gallery-count:not(.big) { display: none; }
+}

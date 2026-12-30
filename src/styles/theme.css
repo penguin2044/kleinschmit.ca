@@ -2,9 +2,10 @@
    The frost art is an image from Figma (public/theme/winter/panel.png).
    border-image "9-slices" it: the frosty edges and corners keep their size
    and the middle fills in, so it never looks stretched at any panel size.
-   Swap --theme-panel for other seasons later (useSeason). */
+   Other seasons swap --theme-panel in styles/seasons.css (useSeason picks one). */
 :root {
   --theme-panel: url('/theme/winter/panel.png');
+  --plain-map: url('/theme/winter/plain-map.png');
 }
 
 .theme-glass {

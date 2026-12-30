@@ -1,0 +1,22 @@
+/* Login card over the city map (Figma: 19 Admin login) */
+.admin-login-bg {
+  min-height: calc(100vh - 64px);
+  box-sizing: border-box;
+  padding: 24px;
+  background: url('/theme/winter/map-static.png') top left / 1440px 836px no-repeat var(--map-bg);
+}
+.admin-login { width: 420px; max-width: 100%; padding: 16px 16px 20px; }
+.admin-login form { display: flex; flex-direction: column; gap: 14px; }
+.admin-login-kicker {
+  display: block;
+  margin-bottom: 4px;
+  font: 400 9px 'Silkscreen', sans-serif;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.admin-login h1 { margin: 0; font: 800 28px 'Manrope', sans-serif; color: #172129; }
+.admin-login-help { margin: 0; font: 400 13px 'Manrope', sans-serif; color: #5c6b75; }
+.admin-login-error { margin: 0; font: 400 13px 'Manrope', sans-serif; color: #b4463c; }
+.admin-login .pixel-button:disabled { opacity: 0.6; cursor: wait; }
+.admin-login .code-boxes { gap: 6px; }
+.admin-login .code-box { width: 100%; }
